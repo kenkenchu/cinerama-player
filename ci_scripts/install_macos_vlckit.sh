@@ -3,11 +3,13 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 FRAMEWORK_DIR="${ROOT_DIR}/Frameworks/VLCKit.xcframework"
-VERSION="3.7.3-319ed2c0-79128878"
-SHA256="019afdae4e2e2d0f3ac325fac8f7ba0af25dca70b9d157df7d60db88e0be8e5d"
+VERSION="3.7.4"
+# VideoLAN’s desktop 3.7.4 podspec publishes this timestamped archive.
+ARCHIVE_NAME="VLCKit-3.0-20260922-1444.tar.xz"
+SHA256="d57a80455900e031ec87b08bdc684ba58989f9cec317b04739b2ee6b1d7a1868"
 STAMP="${FRAMEWORK_DIR}/cinerama-macos-vlckit.sha256"
 CACHE_DIR="${ROOT_DIR}/.build/macos-vlckit"
-ARCHIVE="${CACHE_DIR}/VLCKit-${VERSION}.tar.xz"
+ARCHIVE="${CACHE_DIR}/${ARCHIVE_NAME}"
 
 if [ -f "${STAMP}" ] && [ "$(cat "${STAMP}")" = "${SHA256}" ] &&
    [ -f "${FRAMEWORK_DIR}/macos-arm64_x86_64/VLCKit.framework/VLCKit" ]; then
@@ -17,7 +19,7 @@ fi
 mkdir -p "${CACHE_DIR}"
 if [ ! -f "${ARCHIVE}" ]; then
     curl --fail --location --retry 3 --proto '=https' --tlsv1.2 \
-        "https://download.videolan.org/pub/cocoapods/prod/VLCKit-${VERSION}.tar.xz" \
+        "https://download.videolan.org/pub/cocoapods/prod/${ARCHIVE_NAME}" \
         --output "${ARCHIVE}.partial"
     mv "${ARCHIVE}.partial" "${ARCHIVE}"
 fi

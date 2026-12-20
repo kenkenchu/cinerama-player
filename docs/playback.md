@@ -109,7 +109,7 @@ hooks for future PiP/external output do not imply a supported Mac UI.
 
 ### Dolby TrueHD decoding (TrueHD/MLP)
 
-The fetched desktop framework is stock VideoLAN VLCKit 3.7.3. It lacks the Cinerama
+The fetched desktop framework is stock VideoLAN VLCKit 3.7.4. It lacks the Cinerama
 TrueHD capability stamp; `VLCKitBuildInfo.decodesTrueHD` therefore defaults false.
 Keep the existing metadata/track checks. An undecodable selection shows a visible
 message requesting another audio track; server audio conversion is prohibited.

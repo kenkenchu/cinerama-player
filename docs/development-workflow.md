@@ -24,6 +24,7 @@ TV test workflow now supports a local tvOS 26 simulator; see [Automated testing]
 
 Install Xcode 26+, XcodeGen, rustup, and the Metal toolchain. Open Xcode once to
 finish setup and make sure `xcodebuild -version` selects the full installation.
+The checked-in project is generated with XcodeGen 2.49.1.
 
 ```bash
 brew install xcodegen
@@ -51,7 +52,7 @@ not establish rendered video, focus or visual correctness on either device.
 ## VLCKit Bootstrap
 
 `ci_scripts/install_macos_vlckit.sh` downloads stock VideoLAN desktop VLCKit
-3.7.3 from its official archive and verifies its pinned SHA-256 before staging
+3.7.4 from its official archive and verifies its pinned SHA-256 before staging
 `Frameworks/VLCKit.xcframework`. Never weaken that checksum or substitute an
 unverified framework. The source/version and stamp live in the installer.
 

@@ -10,27 +10,28 @@ case "$PLATFORM" in
  *) echo "Unknown MPEG-2 platform: $PLATFORM" >&2; exit 1 ;;
 esac
 CACHE="$ROOT_DIR/.build/metal-mpeg2$SUFFIX"
-SOURCE="$CACHE/ffmpeg-8.0.1"
+SOURCE="$CACHE/ffmpeg-9.1"
 PREFIX="$CACHE/install"
 OUTPUT="$ROOT_DIR/Frameworks/CineramaMPEG2$SUFFIX.xcframework"
-HASH="05ee0b03119b45c0bdb4df654b96802e909e0a752f72e4fe3794f487229e5a41"
+HASH="1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433"
 mkdir -p "$CACHE"
 # Stamp covers bridge, kernel, headers, patch and this builder.
 STAMP=$({ printf "%s" "$TARGET"; cat Native/CineramaMPEG2/Decoder.mm Native/CineramaMPEG2/include/CineramaMPEG2.h Native/CineramaMPEG2/patch_ffmpeg.py Native/CineramaMPEG2/exports.txt ci_scripts/install_cinerama_mpeg2.sh; } | shasum -a 256 | cut -d ' ' -f 1)
 if [ -f "$OUTPUT/source.sha256" ] && [ "$(cat "$OUTPUT/source.sha256")" = "$STAMP" ]; then exit 0; fi
-if [ ! -f "$CACHE/ffmpeg-8.0.1.tar.xz" ]; then
-    curl --fail --location --retry 3 --proto '=https' --tlsv1.2 https://ffmpeg.org/releases/ffmpeg-8.0.1.tar.xz -o "$CACHE/ffmpeg-8.0.1.tar.xz.partial"
-    mv "$CACHE/ffmpeg-8.0.1.tar.xz.partial" "$CACHE/ffmpeg-8.0.1.tar.xz"
+if [ ! -f "$CACHE/ffmpeg-9.1.tar.xz" ]; then
+    curl --fail --location --retry 3 --proto '=https' --tlsv1.2 https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz -o "$CACHE/ffmpeg-9.1.tar.xz.partial"
+    mv "$CACHE/ffmpeg-9.1.tar.xz.partial" "$CACHE/ffmpeg-9.1.tar.xz"
 fi
-printf '%s  %s\n' "$HASH" "$CACHE/ffmpeg-8.0.1.tar.xz" | shasum -a 256 --check
-if [ ! -d "$SOURCE" ]; then tar -xf "$CACHE/ffmpeg-8.0.1.tar.xz" -C "$CACHE"; fi
+printf '%s  %s\n' "$HASH" "$CACHE/ffmpeg-9.1.tar.xz" | shasum -a 256 --check
+if [ ! -d "$SOURCE" ]; then tar -xf "$CACHE/ffmpeg-9.1.tar.xz" -C "$CACHE"; fi
 python3 Native/CineramaMPEG2/patch_ffmpeg.py "$SOURCE"
 FFMPEG_STAMP=$({ printf "%s" "$TARGET"; cat Native/CineramaMPEG2/patch_ffmpeg.py ci_scripts/install_cinerama_mpeg2.sh; } | shasum -a 256 | cut -d ' ' -f 1)
 if [ ! -f "$PREFIX/lib/libavcodec.a" ] || [ ! -f "$PREFIX/ffmpeg.sha256" ] || [ "$(cat "$PREFIX/ffmpeg.sha256")" != "$FFMPEG_STAMP" ]; then
+    HOST_SDK="$(xcrun --sdk macosx --show-sdk-path)"
     (cd "$SOURCE"
      ./configure --prefix="$PREFIX" --enable-cross-compile --cc="$(xcrun --sdk "$SDK" -f clang)" --arch=arm64 --target-os=darwin --sysroot="$(xcrun --sdk "$SDK" --show-sdk-path)" \
-       --host-cflags="-isysroot $(xcrun --sdk "$SDK" --show-sdk-path)" \
-       --host-ldflags="-isysroot $(xcrun --sdk "$SDK" --show-sdk-path)" \
+       --host-cflags="-isysroot $HOST_SDK" \
+       --host-ldflags="-isysroot $HOST_SDK" \
        --extra-cflags="-target $TARGET -fvisibility=hidden" --extra-ldflags="-target $TARGET" \
        --disable-shared --enable-static --enable-pic --disable-autodetect --disable-gpl --disable-nonfree \
        --disable-doc --disable-programs --disable-avdevice --enable-avfilter \

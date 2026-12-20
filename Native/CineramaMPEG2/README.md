@@ -38,7 +38,7 @@ There is no silent CPU fallback that could invalidate an A/B test.
 
 ## Decoder boundary
 
-- FFmpeg 8.0.1 handles HLS/MPEG-TS, MPEG-2 syntax, inverse quantization, scan and
+- FFmpeg 9.1 handles HLS/MPEG-TS, MPEG-2 syntax, inverse quantization, scan and
   mismatch control, reference ordering, chroma and frame/field motion prediction.
   Motion compensation and parsing remain on the CPU in **both** modes.
 - A small patch installs our natural-order IDCT callbacks only when an MPEG-2
@@ -141,9 +141,9 @@ reference dependencies, then measure production live streams without validation.
 
 ## Source and licensing
 
-FFmpeg: https://ffmpeg.org/releases/ffmpeg-8.0.1.tar.xz
+FFmpeg: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
 
-SHA-256: `05ee0b03119b45c0bdb4df654b96802e909e0a752f72e4fe3794f487229e5a41`.
+SHA-256: `1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433`.
 GPL/nonfree/autodetected third-party components are disabled. FFmpeg copyright
 and LGPL text are retained in its fetched source and in the app's third-party
 notices. `patch_ffmpeg.py`, the bridge source and the exact compile/link recipe

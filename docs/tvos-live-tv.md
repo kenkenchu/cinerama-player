@@ -78,7 +78,8 @@ Mac milestone M5/M6/M7 acceptance does not establish TV production readiness.
 simulator slices in `Frameworks/CineramaMPEG2TV.xcframework`; the module/framework
 inside remains `CineramaMPEG2`. It uses the same pinned LGPL FFmpeg source and
 patch as Mac, with separate caches, SDKs and tvOS 26 minimums. Build/test scripts
-bootstrap it automatically. Desktop VLC and CineramaDovi remain excluded.
+bootstrap it automatically. FFmpeg uses the macOS SDK for build-time generators
+and the target SDK for its libraries. Desktop VLC and CineramaDovi remain excluded.
 The boundary gate checks source ownership and native slice platform/architecture.
 
 The relinkable objects and static archives remain under

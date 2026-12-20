@@ -16,12 +16,12 @@ both apps); update it whenever `Cargo.lock` or the toolchain changes.
 | tap | 1.0.1 | MIT | 2017 Elliot Linder |
 | bitstream-io | 4.10.0 | MIT OR Apache-2.0 | 2017 Brian Langenberger |
 | no_std_io2 | 0.9.4 | Apache-2.0 OR MIT | 2020-2021 Brendan Molloy |
-| memchr | 2.8.3 | Unlicense OR MIT | 2015 Andrew Gallant |
+| memchr | 2.8.4 | Unlicense OR MIT | 2015 Andrew Gallant |
 | crc | 3.4.0 | MIT OR Apache-2.0 | 2017 crc-rs Developers |
 | crc-catalog | 2.5.0 | MIT OR Apache-2.0 | 2019 Akhil Velagapudi |
-| anyhow | 1.0.104 | MIT OR Apache-2.0 | David Tolnay |
+| anyhow | 1.0.105 | MIT OR Apache-2.0 | David Tolnay |
 | tinyvec | 1.13.3 | Zlib OR Apache-2.0 OR MIT | 2019 Daniel "Lokathor" Gee |
-| Rust std (1.96.0) | — | MIT OR Apache-2.0 | The Rust Project Developers |
+| Rust std (1.100.1) | — | MIT OR Apache-2.0 | The Rust Project Developers |
 
 Test vectors in `tests/fixtures/` come from dovi_tool (MIT, see its README).
 
